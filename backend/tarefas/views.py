@@ -1,7 +1,7 @@
 from django.utils import timezone
 
 from django.http import JsonResponse
-from .models import Tarefa
+from .models import Tarefa, Usuario
 
 # Create your views here.
 
@@ -9,6 +9,7 @@ from .models import Tarefa
 
 def listar_tarefas(request):
     tarefas = Tarefa.objects.all().values()
+    Tarefa.usuario_responsavel = str(Usuario.nome)
     return JsonResponse(list(tarefas), safe=False)
 
 
